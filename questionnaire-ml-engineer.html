@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dans les coulisses du métier de Machine Learning Engineer</title>
+<meta name="description" content="Questionnaire d’Orientation et Insertion Professionnelle – L3 Informatique, Sorbonne Université.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --card:#ffffff; --ink:#17161a; --muted:#69655d; --line:#e4e0d6;
+  --a1:#3b5bfd; --a2:#8a4bff; --accent:#3b5bfd; --accent-soft:#eceffe; --err:#b3261e; --ok:#17794a;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 8px 24px rgba(20,20,30,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#121216; --card:#1b1b21; --ink:#f2f0ea; --muted:#a6a29a; --line:#2f2f37; --a1:#7a93ff; --a2:#b18cff; --accent:#8aa0ff; --accent-soft:#232842; --err:#ff8a80; --ok:#5fd29a; --shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;inset:0 0 auto 0;height:4px;background:transparent;z-index:20}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1c2a8a 0%,#4a2fb5 55%,#8a3fd1 100%);padding:72px 20px 96px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45}
+.hero::before{width:380px;height:380px;background:#4fc3ff;top:-140px;right:-80px}
+.hero::after{width:320px;height:320px;background:#ff6bd6;bottom:-160px;left:-60px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.hero-in{position:relative;max-width:760px;margin:0 auto}
+.tag{display:inline-block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:99px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,7vw,56px);line-height:1.05;margin:18px 0 18px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;max-width:60ch;font-size:17px;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.meta span{font-size:13px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+
+main{max-width:760px;margin:-48px auto 0;padding:0 20px 80px;position:relative}
+.sec{margin:40px 0 0}
+.sec h2{display:flex;align-items:center;gap:12px;font-family:Fraunces,Georgia,serif;font-size:24px;margin:0 0 6px}
+.sec h2 .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font:600 15px Inter,sans-serif}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.q:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.q .t{display:block;font-weight:600;font-size:17px;line-height:1.4}
+.q .n{display:inline-block;min-width:2ch;color:var(--accent);font-family:Fraunces,serif;margin-right:4px}
+.hint{display:block;color:var(--muted);font-size:14px;margin:6px 0 14px}
+.opt{font-weight:500;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:8px;white-space:nowrap}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;transition:border-color .15s}
+textarea{min-height:120px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+.count{display:block;text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer;transition:all .15s}
+.radio:hover{border-color:var(--accent)}
+.radio:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.radio input{margin-top:5px;accent-color:var(--accent)}
+.extra{display:none;gap:12px;margin-top:12px;grid-template-columns:1fr 1fr}
+.extra.on{display:grid}
+.extra label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+@media(max-width:560px){.extra{grid-template-columns:1fr}.q{padding:18px}}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 26px;font-weight:600}
+.primary{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 18px rgba(80,70,220,.35);transition:transform .1s}
+.primary:hover{transform:translateY(-1px)}
+.primary:disabled{opacity:.6;cursor:default;transform:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--err);font-size:14px;margin:12px 0 0;min-height:1.2em}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.small{color:var(--muted);font-size:13px}
+.thanks{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px 28px;margin-top:40px;text-align:center;box-shadow:var(--shadow)}
+.thanks .ck{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:30px}
+.thanks h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 8px}
+.thanks pre{text-align:left;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:280px;overflow:auto;font:13px/1.5 ui-monospace,monospace}
+footer{max-width:760px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+
+<section class="hero">
+  <svg aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#fff" stroke-width="1.2" fill="none">
+      <path d="M0 80 L160 180 L320 60 L480 200 L640 90 L800 170"/>
+      <path d="M0 260 L160 180 L320 320 L480 200 L640 330 L800 230"/>
+      <path d="M160 180 L320 60 M160 180 L320 320 M480 200 L640 90 M480 200 L640 330"/>
+    </g>
+    <g fill="#fff"><circle cx="160" cy="180" r="6"/><circle cx="320" cy="60" r="6"/><circle cx="320" cy="320" r="6"/><circle cx="480" cy="200" r="7"/><circle cx="640" cy="90" r="6"/><circle cx="640" cy="330" r="6"/></g>
+  </svg>
+  <div class="hero-in">
+    <span class="tag">Orientation &amp; Insertion Professionnelle</span>
+    <h1>Dans les coulisses du métier de Machine Learning Engineer</h1>
+    <p>Ce questionnaire fait partie de notre dossier d’Orientation et Insertion Professionnelle en L3 informatique à Sorbonne Université. Vous pouvez répondre en quelques lignes ou sous forme de points. Merci de partager votre expérience avec nous !</p>
+    <div class="meta"><span>⏱ Environ 10 minutes</span><span>✍️ Quelques lignes suffisent</span><span>🎓 L3 Informatique · Sorbonne Université</span></div>
+  </div>
+</section>
+
+<main>
+<form id="f" novalidate>
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="sec"><h2><span class="dot">1</span>Votre métier au quotidien</h2></div>
+  <div class="q"><label class="t" for="q1"><span class="n">1.</span>Si nous passions une journée à vos côtés, à quoi ressemblerait-elle ?</label>
+    <span class="hint">Quel est l’intitulé exact de votre poste ? Quelles sont vos principales missions, avec qui travaillez-vous et quels outils utilisez-vous le plus souvent ?</span>
+    <textarea id="q1" data-q="1"></textarea></div>
+  <div class="q"><label class="t" for="q2"><span class="n">2.</span>Quel projet représente le mieux votre métier ?</label>
+    <span class="hint">À quel problème répondait-il, quel était votre rôle et quel a été le résultat ? Vous pouvez choisir un exemple que vous êtes libre de partager.</span>
+    <textarea id="q2" data-q="2"></textarea></div>
+  <div class="q"><label class="t" for="q3"><span class="n">3.</span>Dans quels secteurs retrouve-t-on ce métier ?</label>
+    <span class="hint">Pourriez-vous nous donner un ou deux exemples de projets dans des domaines différents ?</span>
+    <textarea id="q3" data-q="3"></textarea></div>
+  <div class="q"><label class="t" for="q4"><span class="n">4.</span>Qu’est-ce qui vous plaît le plus dans votre métier, et qu’est-ce qui vous a surpris à vos débuts ?</label>
+    <textarea id="q4" data-q="4" style="margin-top:12px"></textarea></div>
+
+  <div class="sec"><h2><span class="dot">2</span>Votre parcours et vos conseils</h2></div>
+  <div class="q"><label class="t" for="q5"><span class="n">5.</span>Quel parcours vous a mené à ce poste ?</label>
+    <span class="hint">Si vous étiez à notre place en L3 informatique, quel type de master, de spécialisation, de stage ou d’alternance choisiriez-vous, et pourquoi ?</span>
+    <textarea id="q5" data-q="5"></textarea></div>
+  <div class="q"><label class="t" for="q6"><span class="n">6.</span>Quelle compétence technique et quelle qualité personnelle vous servent le plus au quotidien ?</label>
+    <span class="hint">Si vous avez un exemple, racontez-nous une situation où l’une des deux vous a aidé à surmonter une difficulté.</span>
+    <textarea id="q6" data-q="6"></textarea></div>
+
+  <div class="sec"><h2><span class="dot">3</span>Le marché et l’avenir du métier</h2></div>
+  <div class="q"><label class="t" for="q7"><span class="n">7.</span>Comment se passe le recrutement pour un premier poste dans votre domaine ?</label>
+    <span class="hint">D’après ce que vous observez, quels secteurs recrutent des profils juniors ? À quelles étapes faut-il se préparer et qu’est-ce qui peut faire la différence dans une candidature ?</span>
+    <textarea id="q7" data-q="7"></textarea></div>
+  <div class="q"><label class="t" for="q8"><span class="n">8.</span>Comment voyez-vous évoluer ce métier dans les prochaines années ?</label>
+    <span class="hint">Quel changement technologique a déjà modifié votre façon de travailler ? Vers quels postes peut-on évoluer après quelques années d’expérience ?</span>
+    <textarea id="q8" data-q="8"></textarea></div>
+  <div class="q"><label class="t" for="q9"><span class="n">9.</span>Quelle fourchette de salaire annuel brut peut-on attendre pour un premier poste ?<span class="opt">Facultatif</span></label>
+    <span class="hint">Si vous avez un ordre de grandeur, pourriez-vous préciser la région et l’année ? Si vous connaissez une source sur les salaires ou le recrutement dans ce métier, vous pouvez aussi nous la partager.</span>
+    <textarea id="q9" data-q="9" style="min-height:90px"></textarea></div>
+  <div class="q"><label class="t" for="q10"><span class="n">10.</span>Quelle place les femmes occupent-elles dans ce métier, d’après votre expérience ?</label>
+    <span class="hint">Dans les équipes que vous avez connues, quelle était leur présence dans les postes techniques et à responsabilités ? Avez-vous observé des freins ou des initiatives qui facilitent leur accès au métier ou leur progression ? Un exemple concret est bienvenu.</span>
+    <textarea id="q10" data-q="10"></textarea></div>
+
+  <div class="sec"><h2><span class="dot">4</span>Pour notre dossier et notre diaporama</h2></div>
+  <div class="q" role="radiogroup" aria-labelledby="q11t">
+    <span class="t" id="q11t"><span class="n">11.</span>Pouvons-nous citer un court extrait de vos réponses dans notre dossier ou notre diaporama ?<span class="opt">Choix unique</span></span>
+    <div style="margin-top:12px">
+      <label class="radio"><input type="radio" name="q11" value="Oui, avec mon nom et ma fonction."><span>Oui, avec mon nom et ma fonction.</span></label>
+      <label class="radio"><input type="radio" name="q11" value="Oui, en indiquant seulement ma fonction."><span>Oui, en indiquant seulement ma fonction.</span></label>
+      <label class="radio"><input type="radio" name="q11" value="Je préfère que mes réponses ne soient pas citées directement."><span>Je préfère que mes réponses ne soient pas citées directement.</span></label>
+    </div>
+    <div class="extra" id="extra">
+      <div id="whoWrap"><label for="who">Nom</label><input type="text" id="who" autocomplete="name"></div>
+      <div><label for="role">Fonction / entreprise</label><input type="text" id="role" autocomplete="organization-title"></div>
+    </div>
+  </div>
+
+  <div class="err" id="err" role="alert"></div>
+  <div class="actions">
+    <button type="submit" class="primary" id="send">Envoyer mes réponses</button>
+    <span class="small" id="saved"></span>
+  </div>
+</form>
+
+<section class="thanks" id="thanks" aria-live="polite">
+  <div class="ck">✓</div>
+  <h2>Merci beaucoup !</h2>
+  <p id="thanksMsg"></p>
+  <div id="fallback" style="display:none">
+    <p class="small">Voici le récapitulatif de vos réponses. Merci de le copier et de le renvoyer à la personne qui vous a transmis ce questionnaire.</p>
+    <pre id="recap"></pre>
+    <div class="actions" style="justify-content:center"><button class="ghost" id="copy" type="button">Copier mes réponses</button><span class="small" id="copied"></span></div>
+  </div>
+</section>
+</main>
+<footer>Vos réponses ne sont utilisées que pour ce dossier universitaire (L3 Informatique, Sorbonne Université).</footer>
+
+<script>
+/* ============ CONFIGURATION ============
+   1. Crée un formulaire sur https://formspree.io (gratuit)
+   2. Colle ici l'URL de ton formulaire, ex : https://formspree.io/f/abcdwxyz
+*/
+const FORM_ENDPOINT = "https://formspree.io/f/VOTRE_ID_ICI";
+/* ======================================= */
+
+const QUESTIONS = {
+  1:"Si nous passions une journée à vos côtés, à quoi ressemblerait-elle ?",
+  2:"Quel projet représente le mieux votre métier ?",
+  3:"Dans quels secteurs retrouve-t-on ce métier ?",
+  4:"Qu’est-ce qui vous plaît le plus dans votre métier, et qu’est-ce qui vous a surpris à vos débuts ?",
+  5:"Quel parcours vous a mené à ce poste ?",
+  6:"Quelle compétence technique et quelle qualité personnelle vous servent le plus au quotidien ?",
+  7:"Comment se passe le recrutement pour un premier poste dans votre domaine ?",
+  8:"Comment voyez-vous évoluer ce métier dans les prochaines années ?",
+  9:"Quelle fourchette de salaire annuel brut peut-on attendre pour un premier poste ? (facultatif)",
+  10:"Quelle place les femmes occupent-elles dans ce métier, d’après votre expérience ?",
+  11:"Pouvons-nous citer un court extrait de vos réponses ?"
+};
+const $ = s => document.querySelector(s);
+const fields = [...document.querySelectorAll('textarea[data-q]')];
+const KEY = 'ml-questionnaire-draft';
+
+function saveDraft(){
+  try{
+    const d = {}; fields.forEach(t => d[t.id] = t.value);
+    d.q11 = (document.querySelector('input[name=q11]:checked')||{}).value || '';
+    d.who = $('#who').value; d.role = $('#role').value;
+    localStorage.setItem(KEY, JSON.stringify(d));
+    $('#saved').textContent = 'Brouillon enregistré sur cet appareil';
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    fields.forEach(t => { if(d[t.id]) t.value = d[t.id]; });
+    if(d.q11){ const r=[...document.querySelectorAll('input[name=q11]')].find(x=>x.value===d.q11); if(r) r.checked=true; }
+    $('#who').value = d.who||''; $('#role').value = d.role||'';
+  }catch(e){}
+}
+function updateUI(){
+  const filled = fields.filter(t => t.value.trim()).length + (document.querySelector('input[name=q11]:checked')?1:0);
+  $('#prog').style.width = (filled/11*100)+'%';
+  const v = (document.querySelector('input[name=q11]:checked')||{}).value||'';
+  $('#extra').classList.toggle('on', v.startsWith('Oui'));
+  $('#whoWrap').style.display = v.startsWith('Oui, avec') ? '' : 'none';
+}
+$('#f').addEventListener('input', () => { updateUI(); saveDraft(); });
+loadDraft(); updateUI();
+
+function collect(){
+  const a = {};
+  fields.forEach(t => { a[t.dataset.q] = t.value.trim(); });
+  const r = document.querySelector('input[name=q11]:checked');
+  a[11] = r ? r.value : '';
+  return { answers:a, name:$('#who').value.trim(), role:$('#role').value.trim(), hp:document.querySelector('[name=_gotcha]').value };
+}
+function recapText(d){
+  let s = '';
+  for(const k of Object.keys(QUESTIONS)){
+    const v = d.answers[k]; if(!v) continue;
+    s += k+'. '+QUESTIONS[k]+'\n'+v+'\n\n';
+  }
+  if(d.name) s += 'Nom : '+d.name+'\n';
+  if(d.role) s += 'Fonction : '+d.role+'\n';
+  return s.trim();
+}
+async function send(d){
+  if(FORM_ENDPOINT.includes('VOTRE_ID_ICI')) return false;
+  const body = { _subject: 'Nouvelle réponse – questionnaire ML Engineer', _gotcha: d.hp };
+  for(const k of Object.keys(QUESTIONS)){
+    body[('Q'+k).padStart(3,'0')+' - '+QUESTIONS[k]] = d.answers[k] || '(pas de réponse)';
+  }
+  body['Nom'] = d.name || '(non renseigné)';
+  body['Fonction / entreprise'] = d.role || '(non renseigné)';
+  try{
+    const ctrl = new AbortController(); const to = setTimeout(()=>ctrl.abort(), 15000);
+    const r = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body), signal:ctrl.signal });
+    clearTimeout(to);
+    return r.ok;
+  }catch(e){ return false; }
+}
+
+$('#f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const d = collect(), err = $('#err'); err.textContent = '';
+  if(!Object.keys(d.answers).some(k => k!=='11' && d.answers[k])){ err.textContent = 'Merci de répondre à au moins une question.'; return; }
+  if(!d.answers[11]){ err.textContent = 'Merci de répondre à la question 11 (autorisation de citation).'; $('#q11t').scrollIntoView({block:'center'}); return; }
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  const ok = await send(d);
+  $('#f').style.display = 'none';
+  $('#thanks').style.display = 'block';
+  $('#prog').style.width = '100%';
+  if(ok){
+    $('#thanksMsg').textContent = 'Vos réponses ont bien été envoyées. Nous les utiliserons pour notre dossier d’orientation.';
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  }else{
+    $('#thanksMsg').textContent = 'L’envoi automatique a échoué. Vos réponses ne sont pas perdues :';
+    $('#recap').textContent = recapText(d);
+    $('#fallback').style.display = 'block';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('#copy').addEventListener('click', async () => {
+  try{ await navigator.clipboard.writeText($('#recap').textContent); $('#copied').textContent='Copié ✓'; }
+  catch(e){ $('#copied').textContent='Sélectionnez le texte et copiez-le manuellement.'; }
+});
+</script>
+</body>
+</html>
